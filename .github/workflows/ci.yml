@@ -43,7 +43,11 @@ jobs:
 
       - name: Install macOS packages
         if: runner.os == 'macOS'
-        run: brew install gmp z3
+        run: |
+          brew install gmp
+          if [[ $RUNNER_ARCH == ARM64 ]]; then
+            brew install z3
+          fi
 
       - name: Identify Intel Sleigh build inputs
         if: runner.os == 'macOS' && runner.arch == 'X64'

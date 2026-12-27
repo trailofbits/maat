@@ -3,10 +3,15 @@ set -euo pipefail
 
 case "$RUNNER_OS/$RUNNER_ARCH" in
 Linux/X64)
+  z3='z3-5.4.1-x64-glibc-2.39'
+  z3_sha=b548bac48ef2452b4e09ea2945cf4b011d5f43fcf39e4799df268ee7e0769d85
   lief_sha=81b86bcc69d311a01ec1914d26c31ebbb605ac761ec02f10bc5b588de74a8e91
   sleigh_sha=04aeb501858bbacb1cf7afd75d85a94cd1c1abf00354ce43ffaa1e26e2d55ba8
   ;;
 macOS/X64)
+  # Homebrew builds Z3 from source here and tries to relink the runner's Python.
+  z3='z3-5.4.1-x64-osx-13.3'
+  z3_sha=79e93b0564b82bf2c1b355df130bab543b1ff88d597c985632770fea05f1b249
   lief_sha=f15541e53344b3bb58078472bd9ab737b9f89cd24d51f46866066e554ead7107
   ;;
 macOS/ARM64)
@@ -47,10 +52,9 @@ else
   prefix="$prefix:$sleigh_prefix"
 fi
 
-if [[ $RUNNER_OS == Linux ]]; then
-  z3='z3-5.4.1-x64-glibc-2.39'
+if [[ $RUNNER_ARCH == X64 ]]; then
   gh release download z3-5.4.1 --repo Z3Prover/z3 --pattern "$z3.zip"
-  echo "b548bac48ef2452b4e09ea2945cf4b011d5f43fcf39e4799df268ee7e0769d85  $z3.zip" | sha256sum --check
+  echo "$z3_sha  $z3.zip" | shasum -a 256 --check
   unzip -q "$z3.zip"
   prefix="$prefix:$RUNNER_TEMP/$z3"
 fi
