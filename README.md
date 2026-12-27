@@ -2,7 +2,6 @@
      <br><br>
 <img width="45%" src="resources/maat_logo.png"/> <br>
   <!-- TODO
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT"> &nbsp; &nbsp;
    <img src="https://img.shields.io/badge/Build-Linux-green" alt="Build: Linux">  &nbsp; &nbsp;
   <img src="https://img.shields.io/badge/Version-v0.2-green" alt="Version: 0.2"> &nbsp; &nbsp;
   <a href="http://maat.re"><img src="https://img.shields.io/badge/Website-maat.re-blue" alt="Website: maat.re"></a> -->
