@@ -51,7 +51,7 @@ build = "cp3{12,13,14,15}-{manylinux_x86_64,macosx_x86_64,macosx_arm64}"
 build-frontend = "uv"
 before-all = "bash {project}/.github/ci/install-wheel-deps.sh {project}"
 test-requires = ["pytest"]
-test-command = "python -I -m pytest -q {project}/tests/python-tests"
+test-command = "python -I -m pytest -q {project}/tests/python-tests {project}/tests/wheel"
 environment = { CMAKE_PREFIX_PATH = "/tmp/maat-wheel-deps", CMAKE_BUILD_PARALLEL_LEVEL = "4" }
 
 [tool.cibuildwheel.linux]
